@@ -10,5 +10,8 @@ register_fprime_library(
     DEPENDS
         Fw_Types
         Fw_Time
+        Fw_Buffer
+        Fw_CompQueued
+        Os
 )
 

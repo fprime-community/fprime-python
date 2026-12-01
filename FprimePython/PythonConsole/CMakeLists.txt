@@ -9,15 +9,17 @@ register_fprime_library(
         Fw_Types
         Fw_Time
 )
+# Choosing the implementation places selection/ConsoleSelection.hpp at config/ConsoleSelection.hpp, which selects
+# FprimePython::Console::PythonConsole as Os::Console at compile time
 register_fprime_implementation(
     FprimePython_PythonConsole
-  SOURCES
-    "${CMAKE_CURRENT_LIST_DIR}/DefaultConsole.cpp"
   IMPLEMENTS
     Os_Console
-  DEPENDS
-    FprimePython_PythonConsole_lib
-
+  INTERFACE
+  CONFIGURATION_HEADERS
+    "${CMAKE_CURRENT_LIST_DIR}/selection/ConsoleSelection.hpp"
 )
-
-
+# Os_Console instantiates Os::ConsoleCommon on the implementation: link the whole implementation as nothing earlier in
+# the link order references it
+target_link_libraries(FprimePython_PythonConsole INTERFACE
+    "$<LINK_LIBRARY:WHOLE_ARCHIVE,FprimePython_PythonConsole_lib>")

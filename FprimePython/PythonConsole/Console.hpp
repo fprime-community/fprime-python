@@ -1,8 +1,8 @@
 // ======================================================================
-// \title Os/Posix/Console.hpp
-// \brief posix implementation for Os::Console, header and test definitions
+// \title FprimePython/PythonConsole/Console.hpp
+// \brief python implementation for Os::Console
 // ======================================================================
-#include <Os/Console.hpp>
+#include <Os/Interfaces/ConsoleInterface.hpp>
 #ifndef FPRIME_PYTHON_CONSOLE_HPP
 #define FPRIME_PYTHON_CONSOLE_HPP
 
