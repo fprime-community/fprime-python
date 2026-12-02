@@ -19,7 +19,6 @@ register_fprime_implementation(
   CONFIGURATION_HEADERS
     "${CMAKE_CURRENT_LIST_DIR}/selection/ConsoleSelection.hpp"
 )
-# Os_Console instantiates Os::ConsoleCommon on the implementation: link the whole implementation as nothing earlier in
-# the link order references it
+# Choosing the implementation links the module holding its code
 target_link_libraries(FprimePython_PythonConsole INTERFACE
-    "$<LINK_LIBRARY:WHOLE_ARCHIVE,FprimePython_PythonConsole_lib>")
+    "FprimePython_PythonConsole_lib")
